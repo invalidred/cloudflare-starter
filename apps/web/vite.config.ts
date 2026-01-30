@@ -15,7 +15,8 @@ export default defineConfig(({ command }) => {
     plugins,
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src')
+        '@': path.resolve(__dirname, './src'),
+        '@starter/gateway': path.resolve(__dirname, '../../services/gateway')
       }
     },
     server: {

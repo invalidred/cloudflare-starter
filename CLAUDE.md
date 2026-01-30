@@ -123,10 +123,10 @@ routes/
     └── $userId.tsx     # User detail (/users/:userId)
 ```
 
-### Using the API Client
+### Using the oRPC Client
 ```typescript
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { api } from '@/lib/rpc'
+import { client } from '@/lib/rpc'
 
 // In a component
 function UsersPage() {
@@ -135,12 +135,12 @@ function UsersPage() {
   // Query
   const usersQuery = useQuery({
     queryKey: ['users', 'list'],
-    queryFn: () => api.users.list()
+    queryFn: () => client.users.list()
   })
 
   // Mutation
   const createUser = useMutation({
-    mutationFn: (input: { email: string; name?: string }) => api.users.create(input),
+    mutationFn: (data: { email: string; name?: string }) => client.users.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] })
     }
@@ -206,6 +206,27 @@ export default {
 }
 ```
 
+## Getting Started
+
+```bash
+# 1. Install dependencies
+pnpm install
+
+# 2. Start PostgreSQL (requires Docker)
+pnpm db:start
+
+# 3. Run database migrations (REQUIRED before first run)
+pnpm db:migrate
+
+# 4. Start all services + web app
+pnpm start
+```
+
+The app will be available at:
+- **Web App**: http://localhost:3000
+- **Gateway API**: http://localhost:8790/rpc
+- **Drizzle Studio**: http://localhost:4983
+
 ## Development Commands
 
 ```bash
@@ -221,7 +242,7 @@ pnpm start:web
 # Database operations
 pnpm db:start          # Start PostgreSQL container
 pnpm db:generate       # Generate migrations from schema changes
-pnpm db:migrate        # Apply migrations
+pnpm db:migrate        # Apply migrations (run after schema changes)
 pnpm db:studio         # Open Drizzle Studio
 
 # Code quality
@@ -254,7 +275,7 @@ pnpm deploy:web:dev         # Deploy web app to dev
 
 1. Create file in `apps/web/src/routes/` following the naming convention
 2. Use `createFileRoute` to define the route
-3. Use `useQuery`/`useMutation` with the `api` client for data fetching
+3. Use `useQuery`/`useMutation` with the `client` for data fetching
 4. Routes are automatically generated on save (TanStack Router plugin)
 
 ## Naming Conventions

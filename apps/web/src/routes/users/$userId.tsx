@@ -1,4 +1,4 @@
-import { api } from '@/lib/rpc'
+import { client } from '@/lib/rpc'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 
@@ -13,11 +13,11 @@ function UserDetailPage() {
 
   const userQuery = useQuery({
     queryKey: ['users', 'get', userId],
-    queryFn: () => api.users.get({ userId })
+    queryFn: () => client.users.get({ userId })
   })
 
   const deleteUser = useMutation({
-    mutationFn: (input: { userId: string }) => api.users.delete(input),
+    mutationFn: (data: { userId: string }) => client.users.delete(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] })
       navigate({ to: '/users' })

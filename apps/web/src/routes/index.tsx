@@ -1,4 +1,4 @@
-import { api } from '@/lib/rpc'
+import { client } from '@/lib/rpc'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
@@ -9,7 +9,7 @@ export const Route = createFileRoute('/')({
 function HomePage() {
   const helloQuery = useQuery({
     queryKey: ['health', 'hello'],
-    queryFn: () => api.health.hello({ name: 'World' })
+    queryFn: () => client.health.hello({ name: 'World' })
   })
 
   return (

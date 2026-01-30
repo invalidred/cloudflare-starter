@@ -1,4 +1,4 @@
-import { api } from '@/lib/rpc'
+import { client } from '@/lib/rpc'
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 
@@ -9,7 +9,7 @@ export const Route = createFileRoute('/users/')({
 function UsersPage() {
   const usersQuery = useQuery({
     queryKey: ['users', 'list'],
-    queryFn: () => api.users.list()
+    queryFn: () => client.users.list()
   })
 
   return (

@@ -1,4 +1,4 @@
-import { api } from '@/lib/rpc'
+import { client } from '@/lib/rpc'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
@@ -15,7 +15,7 @@ function NewUserPage() {
   const [error, setError] = useState<string | null>(null)
 
   const createUser = useMutation({
-    mutationFn: (input: { email: string; name?: string }) => api.users.create(input),
+    mutationFn: (data: { email: string; name?: string }) => client.users.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] })
       navigate({ to: '/users' })

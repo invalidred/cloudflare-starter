@@ -23,6 +23,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@orpc/client':
+        specifier: ^0.46.0
+        version: 0.46.0
       '@starter/orpc-contracts':
         specifier: workspace:*
         version: link:../../packages/orpc-contracts
@@ -42,6 +45,9 @@ importers:
       '@cloudflare/vite-plugin':
         specifier: ^1.0.5
         version: 1.22.1(vite@6.4.1(jiti@1.21.7)(tsx@4.21.0))(workerd@1.20260128.0)(wrangler@3.114.17(@cloudflare/workers-types@4.20260130.0))
+      '@orpc/server':
+        specifier: ^0.46.0
+        version: 0.46.0(hono@4.11.7)(next@16.1.6(@babel/core@7.28.6)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
       '@tanstack/router-plugin':
         specifier: ^1.93.1
         version: 1.157.16(@tanstack/react-router@1.157.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(vite@6.4.1(jiti@1.21.7)(tsx@4.21.0))
@@ -87,6 +93,9 @@ importers:
 
   packages/orpc-contracts:
     dependencies:
+      '@orpc/contract':
+        specifier: ^0.46.0
+        version: 0.46.0
       zod:
         specifier: ^3.24.1
         version: 3.25.76
@@ -4059,6 +4068,17 @@ snapshots:
       '@orpc/standard-server': 0.46.0
       '@standard-schema/spec': 1.1.0
 
+  '@orpc/server@0.46.0(hono@4.11.7)(next@16.1.6(@babel/core@7.28.6)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
+    dependencies:
+      '@orpc/client': 0.46.0
+      '@orpc/contract': 0.46.0
+      '@orpc/shared': 0.46.0
+      '@orpc/standard-server': 0.46.0
+      '@orpc/standard-server-fetch': 0.46.0
+      '@orpc/standard-server-node': 0.46.0
+      hono: 4.11.7
+      next: 16.1.6(@babel/core@7.28.6)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+
   '@orpc/server@0.46.0(hono@4.11.7)(next@16.1.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4))':
     dependencies:
       '@orpc/client': 0.46.0
@@ -4926,6 +4946,30 @@ snapshots:
 
   nanoid@3.3.11: {}
 
+  next@16.1.6(@babel/core@7.28.6)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      '@next/env': 16.1.6
+      '@swc/helpers': 0.5.15
+      baseline-browser-mapping: 2.9.19
+      caniuse-lite: 1.0.30001766
+      postcss: 8.4.31
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      styled-jsx: 5.1.6(@babel/core@7.28.6)(react@18.3.1)
+    optionalDependencies:
+      '@next/swc-darwin-arm64': 16.1.6
+      '@next/swc-darwin-x64': 16.1.6
+      '@next/swc-linux-arm64-gnu': 16.1.6
+      '@next/swc-linux-arm64-musl': 16.1.6
+      '@next/swc-linux-x64-gnu': 16.1.6
+      '@next/swc-linux-x64-musl': 16.1.6
+      '@next/swc-win32-arm64-msvc': 16.1.6
+      '@next/swc-win32-x64-msvc': 16.1.6
+      sharp: 0.34.5
+    transitivePeerDependencies:
+      - '@babel/core'
+      - babel-plugin-macros
+
   next@16.1.6(react-dom@19.2.4(react@19.2.4))(react@19.2.4):
     dependencies:
       '@next/env': 16.1.6
@@ -5250,6 +5294,13 @@ snapshots:
   strip-ansi@6.0.1:
     dependencies:
       ansi-regex: 5.0.1
+
+  styled-jsx@5.1.6(@babel/core@7.28.6)(react@18.3.1):
+    dependencies:
+      client-only: 0.0.1
+      react: 18.3.1
+    optionalDependencies:
+      '@babel/core': 7.28.6
 
   styled-jsx@5.1.6(react@19.2.4):
     dependencies:
