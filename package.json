@@ -1,0 +1,33 @@
+{
+  "name": "cloudflare-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "pnpm db:start && concurrently -k \"pnpm start:services\" \"pnpm start:web\" \"pnpm db:studio\"",
+    "start:services": "node scripts/dev-services.mjs",
+    "start:web": "pnpm --filter web dev",
+    "db:start": "docker compose up -d postgres",
+    "db:generate": "pnpm --filter @starter/pg generate",
+    "db:migrate": "pnpm --filter @starter/pg migrate",
+    "db:studio": "pnpm --filter @starter/pg studio",
+    "deploy:services:dev": "pnpm -r --filter \"@starter/*-service\" --filter \"@starter/gateway\" --filter \"@starter/events-topic\" run deploy:dev",
+    "deploy:consumers:dev": "pnpm -r --filter \"@starter/*-consumer\" run deploy:dev",
+    "deploy:web:dev": "pnpm --filter web deploy:dev",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "fmt": "biome format --write . && biome check --write --unsafe .",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.99.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

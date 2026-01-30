@@ -1,0 +1,59 @@
+name = "starter-events-topic"
+main = "index.ts"
+compatibility_date = "2024-12-01"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+
+[dev]
+port = 8791
+inspector_port = 9234
+
+# Consumer: receives from the central domain-events queue
+[[queues.consumers]]
+queue = "domain-events"
+max_batch_size = 10
+max_batch_timeout = 1
+max_retries = 3
+dead_letter_queue = "domain-events-dlq"
+
+# Producers: fan-out to service-specific queues
+[[queues.producers]]
+binding = "USERS_EVENTS_QUEUE"
+queue = "users-events"
+
+# Add more service queues as needed:
+# [[queues.producers]]
+# binding = "ACCOUNT_EVENTS_QUEUE"
+# queue = "account-events"
+
+[env.dev]
+name = "starter-events-topic-dev"
+
+[[env.dev.queues.consumers]]
+queue = "domain-events-dev"
+max_batch_size = 10
+max_batch_timeout = 1
+max_retries = 3
+dead_letter_queue = "domain-events-dlq-dev"
+
+[[env.dev.queues.producers]]
+binding = "USERS_EVENTS_QUEUE"
+queue = "users-events-dev"
+
+[env.prod]
+name = "starter-events-topic"
+
+[[env.prod.queues.consumers]]
+queue = "domain-events-prod"
+max_batch_size = 10
+max_batch_timeout = 1
+max_retries = 3
+dead_letter_queue = "domain-events-dlq-prod"
+
+[[env.prod.queues.producers]]
+binding = "USERS_EVENTS_QUEUE"
+queue = "users-events-prod"

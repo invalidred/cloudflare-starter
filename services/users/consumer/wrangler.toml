@@ -1,0 +1,40 @@
+name = "starter-users-consumer"
+main = "index.ts"
+compatibility_date = "2024-12-01"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+
+[dev]
+port = 8792
+inspector_port = 9235
+
+[[queues.consumers]]
+queue = "users-events"
+max_batch_size = 10
+max_batch_timeout = 1
+max_retries = 3
+dead_letter_queue = "users-events-dlq"
+
+[env.dev]
+name = "starter-users-consumer-dev"
+
+[[env.dev.queues.consumers]]
+queue = "users-events-dev"
+max_batch_size = 10
+max_batch_timeout = 1
+max_retries = 3
+dead_letter_queue = "users-events-dlq-dev"
+
+[env.prod]
+name = "starter-users-consumer"
+
+[[env.prod.queues.consumers]]
+queue = "users-events-prod"
+max_batch_size = 10
+max_batch_timeout = 1
+max_retries = 3
+dead_letter_queue = "users-events-dlq-prod"

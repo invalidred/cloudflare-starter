@@ -1,0 +1,34 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy:dev": "wrangler pages deploy dist --project-name starter-web-dev",
+    "deploy:prod": "wrangler pages deploy dist --project-name starter-web",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@starter/orpc-contracts": "workspace:*",
+    "@tanstack/react-query": "^5.62.8",
+    "@tanstack/react-router": "^1.93.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.0.5",
+    "@tanstack/router-plugin": "^1.93.1",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "wrangler": "^3.99.0"
+  }
+}

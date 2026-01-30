@@ -1,0 +1,37 @@
+name = "starter-gateway"
+main = "index.ts"
+compatibility_date = "2024-12-01"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+
+[dev]
+port = 8790
+inspector_port = 9229
+
+# Service bindings to internal services
+[[services]]
+binding = "USERS_SERVICE"
+service = "starter-users-service"
+
+# Add more service bindings as needed:
+# [[services]]
+# binding = "ACCOUNT_SERVICE"
+# service = "starter-account-service"
+
+[env.dev]
+name = "starter-gateway-dev"
+
+[[env.dev.services]]
+binding = "USERS_SERVICE"
+service = "starter-users-service-dev"
+
+[env.prod]
+name = "starter-gateway"
+
+[[env.prod.services]]
+binding = "USERS_SERVICE"
+service = "starter-users-service"

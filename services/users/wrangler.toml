@@ -1,0 +1,44 @@
+name = "starter-users-service"
+main = "index.ts"
+compatibility_date = "2024-12-01"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+
+[dev]
+port = 8787
+inspector_port = 9230
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "your-hyperdrive-id"
+localConnectionString = "postgres://starter:starter@localhost:5432/starter_dev"
+
+[[queues.producers]]
+binding = "DOMAIN_EVENTS_QUEUE"
+queue = "domain-events"
+
+[env.dev]
+name = "starter-users-service-dev"
+
+[[env.dev.hyperdrive]]
+binding = "HYPERDRIVE"
+id = "your-hyperdrive-id-dev"
+
+[[env.dev.queues.producers]]
+binding = "DOMAIN_EVENTS_QUEUE"
+queue = "domain-events-dev"
+
+[env.prod]
+name = "starter-users-service"
+
+[[env.prod.hyperdrive]]
+binding = "HYPERDRIVE"
+id = "your-hyperdrive-id-prod"
+
+[[env.prod.queues.producers]]
+binding = "DOMAIN_EVENTS_QUEUE"
+queue = "domain-events-prod"
